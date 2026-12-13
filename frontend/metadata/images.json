@@ -1,0 +1,165 @@
+[
+  {
+    "id": "arch",
+    "file": "assets/shot-deck-assets/arch.webp",
+    "fallback": "assets/shot-deck-assets/arch.jpg",
+    "slot": "ARCH",
+    "dominant_colours": [
+      "#EFE2D1",
+      "#253739"
+    ],
+    "credit_key": "arch",
+    "dimensions": [
+      2400,
+      1600
+    ],
+    "bytes_webp": 260242,
+    "bytes_jpeg": 335428
+  },
+  {
+    "id": "detail",
+    "file": "assets/shot-deck-assets/detail.webp",
+    "fallback": "assets/shot-deck-assets/detail.jpg",
+    "slot": "DETAIL",
+    "dominant_colours": [
+      "#7A93A0",
+      "#273836"
+    ],
+    "credit_key": "detail",
+    "dimensions": [
+      2400,
+      1600
+    ],
+    "bytes_webp": 316828,
+    "bytes_jpeg": 327455
+  },
+  {
+    "id": "bg",
+    "file": "assets/shot-deck-assets/bg.webp",
+    "fallback": "assets/shot-deck-assets/bg.jpg",
+    "slot": "BG",
+    "dominant_colours": [
+      "#0F212E",
+      "#293F47"
+    ],
+    "credit_key": "bg",
+    "dimensions": [
+      1600,
+      1000
+    ],
+    "bytes_webp": 170010,
+    "bytes_jpeg": 192470
+  },
+  {
+    "id": "street",
+    "file": "assets/shot-deck-assets/street.webp",
+    "fallback": "assets/shot-deck-assets/street.jpg",
+    "slot": "TILES",
+    "dominant_colours": [
+      "#000808",
+      "#010D0B"
+    ],
+    "credit_key": "street",
+    "dimensions": [
+      1600,
+      1200
+    ],
+    "bytes_webp": 23064,
+    "bytes_jpeg": 74670
+  },
+  {
+    "id": "leaf",
+    "file": "assets/shot-deck-assets/leaf.webp",
+    "fallback": "assets/shot-deck-assets/leaf.jpg",
+    "slot": "TILES",
+    "dominant_colours": [
+      "#2D4625",
+      "#192611"
+    ],
+    "credit_key": "leaf",
+    "dimensions": [
+      1600,
+      1200
+    ],
+    "bytes_webp": 48664,
+    "bytes_jpeg": 111921
+  },
+  {
+    "id": "ocean",
+    "file": "assets/shot-deck-assets/ocean.webp",
+    "fallback": "assets/shot-deck-assets/ocean.jpg",
+    "slot": "TILES",
+    "dominant_colours": [
+      "#0C2723",
+      "#768F8B"
+    ],
+    "credit_key": "ocean",
+    "dimensions": [
+      1600,
+      1200
+    ],
+    "bytes_webp": 218968,
+    "bytes_jpeg": 193577
+  },
+  {
+    "id": "interior",
+    "file": "assets/shot-deck-assets/interior.webp",
+    "fallback": "assets/shot-deck-assets/interior.jpg",
+    "slot": "TILES",
+    "dominant_colours": [
+      "#93938F",
+      "#F0F4F7"
+    ],
+    "credit_key": "interior",
+    "dimensions": [
+      1600,
+      1200
+    ],
+    "bytes_webp": 147554,
+    "bytes_jpeg": 203183
+  },
+  {
+    "id": "mountains",
+    "file": "assets/shot-deck-assets/mountains.webp",
+    "fallback": "assets/shot-deck-assets/mountains.jpg",
+    "slot": "TILES",
+    "dominant_colours": [
+      "#2A3A38",
+      "#6B8FA4"
+    ],
+    "credit_key": "mountains",
+    "dimensions": [
+      1600,
+      1200
+    ],
+    "bytes_webp": 191930,
+    "bytes_jpeg": 208769
+  },
+  {
+    "id": "food",
+    "file": "assets/shot-deck-assets/food.webp",
+    "fallback": "assets/shot-deck-assets/food.jpg",
+    "slot": "TILES",
+    "dominant_colours": [
+      "#31384C",
+      "#97865F"
+    ],
+    "credit_key": "food",
+    "dimensions": [
+      1600,
+      1200
+    ],
+    "bytes_webp": 93130,
+    "bytes_jpeg": 186264
+  },
+  {
+    "id": "portrait",
+    "file": "https://images.unsplash.com/photo-1701096351544-7de3c7fa0272?auto=format&fit=crop&fm=jpg&q=82&w=1200&h=1800",
+    "slot": "HOME FILM",
+    "credit_key": "portrait",
+    "source": "Unsplash",
+    "licence": "Unsplash License",
+    "photographer": "Troy Spoelma",
+    "source_url": "https://unsplash.com/photos/a-woman-with-long-brown-hair-smiling-at-the-camera-3paKXHWzsDw"
+  }
+]

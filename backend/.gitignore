@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+data/
+model/*.joblib
+model/*.pt
+model/*.pth

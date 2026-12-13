@@ -1,0 +1,103 @@
+.shot-deck.active{position:fixed;inset:0;width:100vw;height:100dvh;padding:0;display:block;overflow:hidden;background:#07090c;isolation:isolate}.shot{position:absolute;inset:0;display:none;background:#07090c}.shot.is-active{display:block}.shot-bg{position:absolute;inset:-5%;z-index:0;background-position:center;background-size:cover;filter:blur(28px) brightness(.3);transform:scale(1.1)}.shot-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,12,.92),rgba(7,9,12,.08) 72%)}.shot-light{position:absolute;z-index:1;width:55vmax;height:55vmax;border-radius:50%;filter:blur(65px);mix-blend-mode:screen;opacity:.2;pointer-events:none}.shot-light.a{top:-34%;right:-14%;background:#ffb020}.shot-light.b{bottom:-50%;left:16%;background:#3de0c5}.shot-dust,.shot-grain,.shot-vignette{position:absolute;inset:0;pointer-events:none}.shot-dust{z-index:3}.shot-grain{z-index:4;opacity:.045;background:url('/assets/shot-deck-assets/DETAIL_NOISE.png') 0 0/256px}.shot-vignette{z-index:5;background:radial-gradient(ellipse at 55% 48%,transparent 27%,rgba(0,0,0,.48) 100%)}
+.shot-one-copy{position:absolute;z-index:6;left:8%;top:18%;width:49%;pointer-events:none}.shot-one-title{margin:0;font:400 clamp(64px,7vw,112px)/.94 'Fraunces',Georgia,serif;letter-spacing:-.045em;color:#ede9e1}.shot-one-title .mask{display:block;overflow:hidden;padding-bottom:.06em}.shot-one-title .mask>span{display:block;transform:translateY(110%);filter:blur(10px);white-space:nowrap}.shot-one-title .mask:last-child span{font-style:italic;color:#ff4b2b}.shot-one-copy p{max-width:480px;margin:18px 0 0;color:#d0cbc3;font:400 clamp(16px,1.35vw,22px)/1.45 'Inter Tight',system-ui,sans-serif;opacity:0}.shot-one-actions{display:flex;align-items:center;gap:18px;margin-top:20px;pointer-events:auto;opacity:0}.shot-primary{display:inline-flex;padding:15px 23px;border:1px solid #ff4b2b;background:#ff4b2b;color:#fff;font:600 15px 'Inter Tight',system-ui;text-decoration:none}.shot-secondary{color:#ede9e1;background:none;border:0;border-bottom:1px solid #888;padding:7px 0;font:15px 'Inter Tight',system-ui}
+.loupe-wrap{position:absolute;z-index:2;left:73%;top:50%;width:min(50vw,720px);height:min(40vw,560px);transform:translate(-50%,-50%);pointer-events:none}.loupe-glow{position:absolute;inset:-18%;background:radial-gradient(circle at 50% 50%,rgba(255,75,43,.22),transparent 62%);filter:blur(18px);pointer-events:none}.loupe-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:transparent}.loupe-shaft{display:none}
+.inspection-images{position:absolute;z-index:5;inset:0;pointer-events:none}.inspection-card{position:absolute;width:clamp(112px,12vw,165px);height:clamp(84px,8vw,115px);margin:0;padding:5px;background:#e4e0d3;box-shadow:0 12px 30px #0009;transform:rotate(var(--rot));animation:card-float 6s ease-in-out infinite alternate}.inspection-card img{display:block;width:100%;height:100%;object-fit:cover}.inspection-card span{position:absolute;right:6px;bottom:6px;background:#111c1b;color:#e9e7dd;padding:2px 4px;font:10px 'JetBrains Mono',monospace}.card-a{left:52%;top:7%;--rot:-11deg}.card-b{right:2%;top:11%;--rot:9deg}.card-c{left:52%;bottom:8%;--rot:8deg}.card-d{right:11%;bottom:7%;--rot:-8deg}.inspection-card.is-inspected{box-shadow:0 16px 38px #000c,0 0 0 2px #ff4b2b,0 0 36px #ff4b2b88}.inspection-ray{position:absolute;height:1px;background:#ff4b2baa;transform-origin:left center;opacity:0}.inspection-ray.pulse{animation:ray-pulse 1.1s ease-in-out}.deck-ui{position:absolute;z-index:7;inset:0;pointer-events:none}.shot-skip{position:absolute;right:6%;top:2%;color:#ede9e1;background:#07090c88;border:1px solid #ede9e188;padding:9px 14px;font:14px 'Inter Tight',system-ui;pointer-events:auto;text-decoration:none}.deck-dots{position:absolute;right:2%;top:50%;display:grid;gap:15px;pointer-events:auto}.deck-dots button{width:9px;height:9px;border:0;border-radius:9px;background:#ede9e188}.deck-dots button.active{height:34px;background:#ff4b2b}.shot-next,.shot-prev{position:absolute;right:6%;bottom:6%;width:43px;height:43px;border:1px solid #ede9e199;border-radius:50%;background:#07090c66;color:#ede9e1;font-size:23px;pointer-events:auto}.shot-prev{right:calc(6% + 54px)}.shot-live{position:absolute;left:8%;bottom:6%;color:#bdb9b3;font:13px 'Inter Tight',system-ui}.shot-live strong{color:#ff4b2b}.shot-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.shot-placeholder h2{font:400 clamp(48px,8vw,120px)/.9 'Fraunces',Georgia,serif;color:#ede9e1}.shot-placeholder p{color:#bdb9b3;font:18px 'Inter Tight',system-ui}
+@keyframes card-float{to{transform:rotate(calc(var(--rot) + 3deg)) translateY(-10px)}}@keyframes ray-pulse{20%{opacity:.6}100%{opacity:0}}
+@media(max-width:800px){.shot-one-copy{left:7%;top:42%;width:86%}.shot-one-title{font-size:clamp(42px,11.5vw,68px)}.loupe-wrap{left:50%;top:21%;width:100vw;height:66vw}.inspection-card{width:72px;height:56px;padding:3px}.card-a{left:2%;top:8%}.card-b{right:2%;top:10%}.card-c{left:2%;bottom:58%}.card-d{right:2%;bottom:58%}.deck-dots{top:auto;bottom:3%;right:50%;display:flex}.deck-dots button.active{width:34px;height:9px}.shot-live{position:absolute;width:1px;height:1px;overflow:hidden}}
+@media(prefers-reduced-motion:reduce){.shot-bg,.shot-light,.shot-dust,.shot-grain,.inspection-card{animation:none!important}.shot-one-title .mask>span{transform:none;filter:none}.shot-one-copy p,.shot-one-actions{opacity:1}}
+/* Hard override for the procedural mascot host; legacy cursor CSS must not resize it. */
+#loupe.loupe-wrap{position:absolute!important;left:73%!important;top:50%!important;width:min(50vw,720px)!important;height:min(40vw,560px)!important;transform:translate(-50%,-50%)!important;pointer-events:none!important}
+@media(max-width:800px){#loupe.loupe-wrap{left:50%!important;top:21%!important;width:100vw!important;height:66vw!important}}
+#loupe.loupe-wrap:after{content:"";position:absolute;z-index:8;left:50%;top:50%;width:34%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 50% 50%,#060b09 0 16%,transparent 17%),radial-gradient(circle at 42% 37%,rgba(255,255,255,.8) 0 2%,transparent 3%),repeating-conic-gradient(from 0deg,#173f37 0 8deg,#2d7965 9deg,#0d2b26 13deg),radial-gradient(circle,#1c5949 0 55%,#071613 76%,#020404 100%);box-shadow:0 0 0 7px #06110e,0 0 20px #3de0c577,0 0 44px #3de0c533;pointer-events:none;transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+#loupe.loupe-wrap:before{content:"";position:absolute;z-index:9;left:50%;top:50%;width:37%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:1px solid #8fffe044;box-shadow:inset 0 0 22px #0009;pointer-events:none}
+ #loupe.loupe-wrap:after{transform:translate(calc(-50% + var(--iris-x,0px)),calc(-50% + var(--iris-y,0px)))!important}
+#loupe.loupe-wrap:after{background:radial-gradient(circle at 50% 50%,#050908 0 13%,#1d725d 14% 31%,#f1eee5 32% 67%,#a5aaa4 68% 72%,transparent 73%),repeating-conic-gradient(from 0deg at 50% 50%,rgba(31,114,93,.9) 0 5deg,rgba(7,35,29,.95) 6deg 8deg)!important}
+#loupe.loupe-wrap{--iris-x:0px;--iris-y:0px}
+#loupe.loupe-wrap:after{width:30%!important;height:38%!important;border-radius:50% 50% 48% 48%!important;transform:translate(calc(-50% + var(--iris-x)),calc(-50% + var(--iris-y))) rotate(0deg)!important}
+#loupe.loupe-wrap:before{width:70%!important;height:42%!important;border:0!important;border-radius:52% 48% 50% 50%!important;background:#f1eee5!important;box-shadow:0 0 0 5px #a9aaa2,inset 0 -9px 18px #74787166!important;transform:translate(-50%,-50%)!important}
+.eye-lid{position:absolute;z-index:10;left:8%;width:84%;height:22%;pointer-events:none;border:7px solid #171c20;filter:drop-shadow(0 3px 4px #0009)}
+.eye-lid-top{top:8%;border-bottom:0;border-radius:70% 70% 0 0;transform:rotate(-4deg)}
+.eye-lid-bottom{bottom:8%;border-top:0;border-radius:0 0 70% 70%;transform:rotate(4deg)}
+#loupe.loupe-wrap:before{z-index:7!important}
+.eye-veins{position:absolute;z-index:7;left:15%;top:29%;width:70%;height:42%;border-radius:50%;opacity:.45;pointer-events:none;background:repeating-conic-gradient(from 12deg at 50% 50%,transparent 0 12deg,#b75b4c44 12.5deg 13deg,transparent 13.5deg 25deg);mix-blend-mode:multiply}
+.iris-detail{position:absolute;z-index:9;left:35%;top:31%;width:30%;height:38%;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(from 2deg,#276e58 0 2deg,#0b2e27 2.6deg 4deg,#4a9b76 4.6deg 5.2deg,#123f33 6deg 8deg);box-shadow:0 0 0 4px #071b16,0 0 0 8px #163a30, inset 0 0 16px #020806}
+.eye-wet-highlight{position:absolute;z-index:12;left:42%;top:35%;width:12%;height:14%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#ffffffaa 20% 32%,transparent 35%);filter:blur(.2px);transform:translate(calc(var(--iris-x) * .45),calc(var(--iris-y) * .45));transition:transform .2s ease}
+#loupe.loupe-wrap:after{width:23%!important;height:30%!important}
+.iris-detail{left:38.5%;top:35%;width:23%!important;height:30%!important}
+.eye-lid{height:25%;border-width:5px;filter:drop-shadow(0 3px 3px #000b)}
+.eye-lid-top{top:4%;border-bottom:0;border-radius:75% 75% 0 0}
+.eye-lid-bottom{bottom:4%;border-top:0;border-radius:0 0 75% 75%}
+.eye-lashes{position:absolute;z-index:13;inset:0;pointer-events:none}
+.eye-lashes b{position:absolute;left:calc(14% + var(--i) * 4.2%);top:calc(9% - (1 - abs(var(--i) - 8.5) / 9) * 4%);width:2px;height:calc(10px + (1 - abs(var(--i) - 8.5) / 9) * 9px);background:#11181a;border-radius:100%;transform-origin:bottom;transform:rotate(calc(-42deg + var(--i) * 5deg));box-shadow:0 0 2px #000}
+#loupe.loupe-wrap:before{width:78%!important;height:48%!important;left:50%!important;top:50%!important;border-radius:53% 47% 51% 49% / 68% 68% 32% 32%!important;transform:translate(-50%,-50%)!important;clip-path:polygon(0 50%,8% 35%,21% 20%,38% 8%,50% 4%,63% 8%,79% 20%,92% 35%,100% 50%,92% 65%,79% 80%,63% 92%,50% 96%,38% 92%,21% 80%,8% 65%)!important}
+#loupe.loupe-wrap:after{width:21%!important;height:28%!important;background:radial-gradient(circle at 50% 50%,#03110b 0 18%,#063b28 19% 32%,#69b98b 33% 62%,#2c7258 63% 78%,#102f25 79% 100%)!important;box-shadow:0 0 0 3px #071812,0 0 0 6px #8bc89a66!important}
+.iris-detail{left:39.5%;top:36%;width:21%!important;height:28%!important;background:repeating-conic-gradient(from 2deg,#a1d39d 0 2deg,#2f8967 2.6deg 4deg,#77bf8c 4.6deg 5.2deg,#1b5c43 6deg 8deg)!important;opacity:.8}
+.eye-lashes b{height:calc(14px + (1 - abs(var(--i) - 8.5) / 9) * 13px)!important;width:3px!important;background:#090d0d!important;box-shadow:0 0 3px #000!important}
+.lacrimal-caruncle{position:absolute;z-index:14;left:17%;top:43%;width:7%;height:14%;border-radius:70% 35% 45% 70%;background:radial-gradient(ellipse at 60% 40%,#f4aaa0,#d96f73 58%,#9e4d53);box-shadow:0 0 5px #7b3e4488;pointer-events:none}
+.tear-line{position:absolute;z-index:13;left:15%;top:30%;width:70%;height:40%;border-top:2px solid #d6fbff88;border-bottom:2px solid #d6fbff55;border-radius:50%;pointer-events:none;filter:blur(.4px)}
+#loupe.loupe-wrap .loupe-canvas{opacity:0!important}
+#loupe.loupe-wrap{filter:drop-shadow(0 18px 22px #0009)}
+.eye-lashes b{top:calc(20% - (1 - abs(var(--i) - 8.5) / 9) * 3%)!important}
+.iris-ring{position:absolute;z-index:11;left:41%;top:38%;width:18%;height:24%;border-radius:50%;border:3px solid #b9e3ad88;box-shadow:0 0 0 2px #09271d,0 0 12px #0b3325;pointer-events:none}
+.pupil-core{position:absolute;z-index:13;left:44.5%;top:42%;width:11%;height:16%;border-radius:50%;background:#020505;box-shadow:0 0 0 2px #071812,0 0 9px #000;transform:translate(calc(var(--iris-x) * .9),calc(var(--iris-y) * .9));transition:transform .2s ease;pointer-events:none}
+.eye-lid-top,.eye-lid-bottom{background:linear-gradient(180deg,#1a2020 0 18%,#5d6860 19% 25%,transparent 26%);border-color:#111719!important}
+.eye-lid-top{height:30%!important;top:0!important;border-bottom:5px solid #6c756d!important;transform:rotate(-2deg)!important}
+.eye-lid-bottom{height:22%!important;bottom:0!important;border-top:4px solid #7c827a!important;transform:rotate(2deg)!important}
+.lacrimal-caruncle{left:12%!important;top:44%!important;width:9%!important;height:14%!important;border-radius:80% 28% 40% 76%!important}
+.eye-lashes b{top:calc(9% + var(--i) * .5%)!important;height:20px!important;width:4px!important;border-radius:100% 0 100% 0!important;background:linear-gradient(135deg,#0b1010 0 52%,transparent 53%)!important;transform:rotate(calc(-58deg + var(--i) * 6.5deg))!important;transform-origin:bottom left!important}
+.eye-lashes b{top:17%!important;height:13px!important;width:3px!important}
+.lacrimal-caruncle{left:15%!important;top:46%!important;width:5%!important;height:9%!important;background:radial-gradient(ellipse at 60% 40%,#f2b6aa,#c9686d 58%,#8d464c)!important}
+.eye-svg{position:absolute;z-index:20;inset:12% 2%;width:96%;height:76%;overflow:visible;filter:drop-shadow(0 14px 16px #0008)}
+.eye-svg .svg-sclera{stroke:#89928d;stroke-width:8}
+.eye-svg .svg-vein{fill:none;stroke:#b45c58;stroke-width:5;opacity:.28;filter:url(#soft)}
+.eye-svg .svg-iris{stroke:#071f17;stroke-width:14;transform-origin:500px 260px;transform:translate(var(--iris-x),var(--iris-y));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.eye-svg .svg-iris-fibers{fill:none;stroke:#b5d993;stroke-width:3;transform-origin:500px 260px;transform:translate(var(--iris-x),var(--iris-y));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.eye-svg .svg-pupil{fill:#010302;stroke:#000;stroke-width:8;transform:translate(var(--iris-x),var(--iris-y));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.eye-svg .svg-catch{fill:#fff;opacity:.9;transform:translate(var(--iris-x),var(--iris-y));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.eye-svg .svg-lid-top,.eye-svg .svg-lid-bottom{fill:none;stroke:#202827;stroke-width:22;stroke-linecap:round}
+.eye-svg .svg-lid-bottom{stroke:#727a74;stroke-width:10}
+.eye-svg .svg-caruncle{fill:#d97878;stroke:#a9575e;stroke-width:5}
+#loupe.loupe-wrap:before,#loupe.loupe-wrap:after,.eye-veins,.iris-detail,.iris-ring,.pupil-core,.eye-wet-highlight,.eye-lashes,.lacrimal-caruncle,.tear-line,.eye-lid{display:none!important}
+.eye-svg .svg-lashes{fill:none;stroke:#111718;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.eye-svg .svg-lashes{transform:translateY(44px)}
+.eye-svg,.loupe-canvas,.eye-lid,.eye-lashes,.eye-veins,.iris-detail,.iris-ring,.pupil-core,.eye-wet-highlight,.lacrimal-caruncle,.tear-line{display:none!important}
+#loupe.loupe-wrap{filter:drop-shadow(0 12px 24px #0008)}
+.eye-svg{display:block!important}
+#loupe.loupe-wrap{background:none!important}
+.eye-svg .svg-iris{transform:translate(var(--iris-x),var(--iris-y))}
+/* Anatomical SVG replaces every legacy eye layer. */
+#loupe.loupe-wrap .eye-svg{display:block!important;inset:0!important;width:100%!important;height:100%!important;filter:drop-shadow(0 17px 22px #0008)}
+#loupe.loupe-wrap .loupe-canvas,#loupe.loupe-wrap .loupe-glow{display:none!important}
+.eye-skin{fill:#312922;opacity:.35;filter:blur(25px)}
+.eye-opening{stroke:#927e75;stroke-width:4}
+.eye-veins-svg{fill:none;stroke:#b96c67;stroke-width:3;opacity:.2}
+.eye-gaze{transform:translate(var(--gaze-x,0px),var(--gaze-y,0px));transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.eye-fibers{fill:none;stroke:#d1d6a5;stroke-width:1.7;opacity:.35}
+.eye-fold{fill:none;stroke:#7a5446;stroke-width:18;stroke-linecap:round;opacity:.62}
+.eye-upper-lid{fill:none;stroke:#442d27;stroke-width:27;stroke-linecap:round}
+.eye-lower-lid{fill:none;stroke:#aa857a;stroke-width:15;stroke-linecap:round}
+.eye-caruncle{fill:#c77c7a;stroke:#9d5a5c;stroke-width:5}
+.eye-upper-lashes,.eye-lower-lashes{fill:none;stroke:#1c1716;stroke-linecap:round}
+.eye-upper-lashes{stroke-width:5}.eye-lower-lashes{stroke-width:2.5;opacity:.75}
+.eye-fold{stroke:#756158;stroke-width:7;opacity:.28}
+.eye-upper-lid{stroke:#5a4139;stroke-width:13}
+.eye-lower-lid{stroke:#ad9690;stroke-width:7}
+.eye-upper-lashes{stroke:#181413;stroke-width:3.2;opacity:.96}
+.eye-upper-lashes{fill:#171311;stroke:none;opacity:.9}
+.eye-upper-lashes{fill:#b39e89;stroke:#211915;stroke-width:1.8;opacity:1;filter:drop-shadow(0 1px 1px #000)}
+.eye-lower-lashes{fill:none;stroke:#c0a899;stroke-width:2.3;stroke-linecap:round;opacity:.85}
+.eye-upper-lashes{fill:#070809;stroke:#837c70;stroke-width:1.5;opacity:1;filter:drop-shadow(0 -1px 1px #d1c8b355)}
+.eye-lower-lashes{stroke:#514943;filter:drop-shadow(0 0 1px #d1c8b388)}
+.eye-upper-lashes{stroke:#6d5e52;stroke-width:1;fill:#070606;filter:drop-shadow(0 0 1px #e2c5a266)}
+.eye-gaze{transform:translate(var(--gaze-x,0px),var(--gaze-y,0px)) translate(510px,259px) scale(1.22) translate(-510px,-259px)}
+#loupe.loupe-wrap canvas,#loupe.loupe-wrap svg{display:block!important;width:100%;height:100%;opacity:1!important}
+.eye-debug{position:absolute;left:8px;bottom:8px;z-index:30;background:#000c;color:white;padding:8px}
+.eye-fold{opacity:.14}
+.eye-upper-lid{stroke:#57443c;stroke-width:9}
+
+/* Keep the supplied live eye renderer visible; prevent legacy image/mock layers from replacing it. */
+#loupe.loupe-wrap{background:none!important}
+#loupe.loupe-wrap .loupe-canvas,#loupe.loupe-wrap canvas,#loupe.loupe-wrap svg.eye-svg{display:block!important;opacity:1!important;visibility:visible!important}
+#loupe.loupe-wrap .loupe-canvas{position:absolute;inset:0;width:100%;height:100%}
+#loupe.loupe-wrap svg.eye-svg{position:absolute;inset:0;width:100%;height:100%}
+

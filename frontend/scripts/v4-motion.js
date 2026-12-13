@@ -1,0 +1,4 @@
+(() => {
+  const moods={home:['#FFB020','#3DE0C5'],check:['#FFB020','#3DE0C5'],forward:['#FFB020','#3DE0C5'],leak:['#FFB020','#3DE0C5'],verify:['#FFB020','#3DE0C5'],learn:['#FFB020','#3DE0C5'],audit:['#FFB020','#3DE0C5'],about:['#FFB020','#3DE0C5']};
+  document.querySelectorAll('.screen').forEach(s=>{const name=s.dataset.screen;const [a,b]=moods[name]||moods.home;s.style.setProperty('--mood-a',a);s.style.setProperty('--mood-b',b);const dust=document.createElement('div');dust.className='ambient-dust';for(let i=0;i<(innerWidth<800?18:44);i++){const p=document.createElement('i');p.style.setProperty('--x',`${Math.random()*100}%`);p.style.setProperty('--y',`${Math.random()*100}%`);p.style.setProperty('--d',`${4+Math.random()*8}s`);p.style.setProperty('--delay',`${-Math.random()*8}s`);dust.appendChild(p)}s.appendChild(dust)});
+})();

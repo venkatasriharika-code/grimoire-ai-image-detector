@@ -1,0 +1,31 @@
+#hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#07070a;color:#f3eee9;font-family:system-ui,sans-serif}
+#hero *{box-sizing:border-box}
+#hero .copy{position:absolute;left:6vw;top:50%;translate:0 -50%;width:36vw;z-index:2;transition:opacity .8s}
+#hero h1{font:400 clamp(2rem,4.4vw,4.4rem)/1.05 Georgia,serif;margin:0 0 1rem}
+#hero p{color:#b9b0aa;line-height:1.6}
+#hero .check{background:#ff4b2b;color:#140502;border:0;border-radius:6px;padding:14px 22px;font:600 1rem system-ui;cursor:pointer}
+#hero .stage{position:absolute;left:46vw;top:8%;width:52vw;height:84%}
+#hero .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(205,140,115,.5),rgba(150,80,60,.22) 40%,transparent 66%)}
+#hero #loupe{position:absolute;inset:0}
+#hero #loupe canvas,#hero #loupe svg{display:block;width:100%;height:100%}
+#hero .shot{position:absolute;width:clamp(78px,11vw,160px);margin:0;padding:6px 6px 0;background:#eee9e2;color:#333;font-size:12px;text-align:center;line-height:24px;translate:var(--px,0) var(--py,0);transition:transform .25s}
+#hero .shot i{display:block;aspect-ratio:4/3}
+#hero .s1{left:2%;top:4%;rotate:-6deg}#hero .s2{right:2%;top:6%;rotate:5deg}
+#hero .s3{right:4%;bottom:5%;rotate:-4deg}#hero .s4{left:4%;bottom:4%;rotate:6deg}
+#hero .s1 i{background:linear-gradient(#9cc4d8 55%,#2c6478 56% 75%,#cbb58c 76%)}
+#hero .s2 i{background:radial-gradient(ellipse at 30% 110%,#3f5b36 50%,transparent 51%),radial-gradient(ellipse at 85% 115%,#6c8450 55%,transparent 56%),#cfdbe0}
+#hero .s3 i{background:radial-gradient(ellipse at 65% 120%,#b56a35 60%,transparent 61%),linear-gradient(#e9c9a1,#dda56b)}
+#hero .s4 i{background:radial-gradient(circle at 70% 30%,#fff 0 4%,transparent 5%),linear-gradient(#0d1430,#394a7a)}
+#hero .shot.watched{transform:translateY(-4px)}
+#hero .shot.watched::after{content:"";position:absolute;inset:-8px;--c:#ff4b2b;background:
+linear-gradient(var(--c) 0 0) 0 0/16px 2px,linear-gradient(var(--c) 0 0) 0 0/2px 16px,
+linear-gradient(var(--c) 0 0) 100% 0/16px 2px,linear-gradient(var(--c) 0 0) 100% 0/2px 16px,
+linear-gradient(var(--c) 0 0) 0 100%/16px 2px,linear-gradient(var(--c) 0 0) 0 100%/2px 16px,
+linear-gradient(var(--c) 0 0) 100% 100%/16px 2px,linear-gradient(var(--c) 0 0) 100% 100%/2px 16px;background-repeat:no-repeat}
+#hero.intro .copy{opacity:0}
+#hero.intro .shot{z-index:3}
+#hero .debug{position:absolute;left:8px;bottom:8px;margin:0;font-size:12px;background:#000c;padding:8px;z-index:4}
+@media (max-width:760px){
+ #hero .stage{left:0;width:100%;top:2%;height:58%}
+ #hero .copy{left:6vw;width:88vw;top:auto;bottom:4%;translate:none}
+}
