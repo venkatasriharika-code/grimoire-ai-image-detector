@@ -1,166 +1,119 @@
-# Grimoire AI Image Detector
+# Grimoire — AI Image Detector
 
 ![Grimoire, with a magnifying glass as the letter o. AI image detector and dataset checker](docs/banner.svg)
 
-**Check whether an image shows signs of AI generation, see what re-sending does to its pixels, and test a dataset for file-property shortcuts.**
+**Check an image, inspect its file information, compare re-sent versions, and audit a dataset for file-property shortcuts.**
 
-**[Open the live app](https://venkatasriharika-detector-audit-lab.hf.space/)**
+[Open Grimoire](https://venkatasriharika-detector-audit-lab.hf.space/)
 
-> The detector provides an image assessment, not proof of who created the image.
+Grimoire combines image scoring with tools that make its inputs and test results easier to inspect.
 
-## Contents
+## What you can do
 
-- [Quick start](#quick-start)
-- [Features](#features)
-- [How a photo is checked](#how-a-photo-is-checked)
-- [Reported results](#reported-results)
-- [Dataset checker](#dataset-checker)
-- [Origin records and metadata](#origin-records-and-metadata)
-- [Architecture](#architecture)
-- [API and stored data](#api-and-stored-data)
-- [Running locally](#running-locally)
-- [Limitations](#limitations)
-- [Not yet verified](#not-yet-verified)
-
-## Quick start
-
-1. Open the [live app](https://venkatasriharika-detector-audit-lab.hf.space/) and go to **Check a photo**.
-2. Upload a JPG, PNG or WebP image (up to 8 MB).
-3. Read the verdict together with the [limitations](#limitations).
-
-## Features
-
-| Feature | What you get |
+| Tool | What it does |
 |---|---|
-| **Check a photo** | A model verdict for one image, with a downloadable report, or a batch of up to 10 |
-| **Origin and file details** | Content Credentials, format, dimensions, camera, date and location, when present |
-| **Try a re-send** | A side-by-side with a repeatedly recompressed copy. Runs in your browser and scores neither image |
-| **Dataset checker** | Shows whether format, file size and dimensions give away Real and AI labels |
-| **Results** | The project’s reported measurements |
+| **Check a photo** | Scores one photo and provides a verdict, report download, or batch check for up to 10 images. |
+| **Inspect origin and file details** | Reads Content Credentials when present, plus format, dimensions and available camera, date and location fields. |
+| **Forward it** | Creates repeatedly recompressed copies in your browser so you can compare visual changes. It does not score the copies. |
+| **Dataset checker** | Tests whether format, file size and dimensions alone can predict Real and AI folder labels. |
+| **Results** | Presents the project’s reported measurements and test groups. |
 
-The site has five sections: Home, Check a photo, Dataset checker, Results and About.
+## How image scoring works
 
-## How a photo is checked
+The FastAPI backend in this repository extracts features with a frozen CLIP ViT-L/14 vision model and uses a trained logistic-regression classifier to produce a score from 0 to 1. The model uses class-token features from hidden-state layers 12, 16, 20 and 24.
 
-In the FastAPI backend included in this repository, a pretrained vision model, kept frozen (unchanged), turns the image into a list of numbers. A smaller classifier trained for this task turns those numbers into a score between 0 and 1. The hosted deployment is configured separately; see “Not yet verified” before assuming its implementation is identical.
+For scoring, the backend:
 
-The image is prepared in this order:
+1. Applies EXIF orientation and converts the image to RGB.
+2. Fits the image within 1024 × 1024 pixels.
+3. Saves JPEG copies at quality 90 and then quality 65.
+4. Takes the 224 × 224 centre crop and applies CLIP normalization.
+5. Passes the resulting features to the classifier at backend/model/best_model.joblib.
 
-1. Correct its orientation using EXIF data.
-2. Convert it to RGB.
-3. Shrink it, if needed, to fit within 1024 × 1024.
-4. Save it as JPEG at quality 90, then again at quality 65.
-5. Take a 224 × 224 crop from the center.
-6. Normalize the colors to the values the pretrained model expects.
+The classifier sees only the centre crop. A large image’s outer regions are not included in its score.
 
-The model therefore sees only the central crop. In a large photo, most of the picture is outside it.
-
-The classifier uses summary features (the “class token”) from layers 12, 16, 20 and 24 of the vision model. It is loaded from `backend/model/best_model.joblib`.
-
-### What the verdict means
-
-| Score | Verdict shown |
+| Score | Verdict |
 |---|---|
-| Below 0.4 | “No strong AI signs found. It could still be AI.” |
-| 0.4 to 0.6 | “Unsure” |
-| Above 0.6 | “Looks AI to this model” |
+| Below 0.4 | No strong AI signs found. It could still be AI. |
+| 0.4–0.6 | Unsure |
+| Above 0.6 | Looks AI to this model |
 
-The score is not a verified probability that an image is AI-generated. The Check page is intended for photos; charts, posters and screenshots are unreliable.
-
-The “Try it yourself” sample cards show preset answers. They are demonstrations, not live model checks.
+A score is a model signal, not a verified probability or proof of who created an image. The checker is made for photos; charts, posters and screenshots are unreliable. The two “Try it yourself” cards use preset answers rather than live model checks.
 
 ## Reported results
 
-These are the values the project displays. They describe the image model on the tests shown, not performance on every image.
+These measurements apply to the test groups listed here. They are not a guarantee for other image sources.
 
-| Test | Reported result |
+| Test group | Reported result |
 |---|---|
-| Familiar-source test (AI generators also represented in training) | 95% accuracy |
-| Unseen image set 1 | 75% balanced accuracy (AI recall 81%, real recall 70%) |
-| Unseen image set 2 | 76% balanced accuracy (AI recall 69%, real recall 83%) |
+| Familiar-source test, with AI generators represented in training | 95% accuracy |
+| Unseen image set 1 | 75% balanced accuracy; AI recall 81%; real recall 70% |
+| Unseen image set 2 | 76% balanced accuracy; AI recall 69%; real recall 83% |
 
-*Recall* is the share of a group identified correctly. *Balanced accuracy* is the average of AI recall and real recall.
+Balanced accuracy is the average of AI recall and real recall. Recall is the share of images in a class identified correctly.
 
-A small 40-image test was also reported:
+A separate 40-image test was reported as follows:
 
-| Actual image | Likely AI | Unsure | No signs |
-|---|---|---|---|
+| Actual class | Likely AI | Unsure | No signs |
+|---|---:|---:|---:|
 | AI (20) | 18 | 2 | 0 |
 | Real (20) | 0 | 9 | 11 |
 
-The evaluation files behind these figures are not in this repository.
+The evaluation files for these results are not included in this repository.
 
 ## Dataset checker
 
-The checker reads each file’s format, size, width and height in your browser. It trains very simple one-rule classifiers (decision stumps) on those properties, using five-fold testing: each file is predicted by a rule chosen without it. Image content is not used to make predictions. Each group needs 20 to 500 files.
+The checker reads image format, file size, width and height in your browser. It uses five-fold cross-validation with simple decision stumps to test whether those properties can predict folder labels. It does not inspect image pixels. Each class accepts 20 to 500 files.
 
-In a live check of the bundled Tiny-GenImage example (100 Real, 100 AI), all 200 files were readable. The Real files were JPEG and the AI files were PNG, and the screen reported **100% separation**.
+In the example check, 100 Real and 100 AI images were readable. The Real examples were JPEG and the AI examples were PNG; file properties separated all 200 labels. This flags a shortcut in that sample. It is separate from the image detector’s accuracy and does not establish that an entire dataset is invalid.
 
-This means file properties alone separated the labels in that sample. It is a warning about a possible dataset shortcut. It is **not** the image detector’s accuracy, and it does not prove the whole source dataset is invalid.
+## Origin records and privacy
 
-## Origin records and metadata
+Origin records and camera metadata are separate from image scores. Missing information does not establish whether an image is real or AI-generated. A record or camera field alone does not establish who created an image.
 
-These describe information stored in or with a file. They are separate from the model’s score. A missing record proves nothing: it does not show that an image is real or AI-generated. A record or camera field alone also does not establish who created the image.
+The dataset checker reads files in your browser. For image scoring, the selected image is sent to the backend for processing. The local FastAPI /api/stress route writes check records, including filename, file fingerprint, size and score, to SQLite. The hosted /stress handler does not write those records. The local case routes have no sign-in.
 
-## Architecture
+## API and deployment
 
-```mermaid
-flowchart LR
-  A[Your browser] -->|photo| B[Python backend]
-  B --> C[Image model: verdict]
-  B --> D[Origin and file details]
-  A --> E[Dataset checker, runs in the browser]
-```
+The local FastAPI service in backend/main.py provides:
 
-| Folder | Contents |
+| Route | Purpose |
 |---|---|
-| `frontend/` | The web page (`index.html`), scripts, styles, assets, metadata and vendor libraries |
-| `backend/main.py` | Image preparation, model scoring, origin checks and local API |
-| `backend/app.py` | Entry point for the hosted Hugging Face version |
+| GET /api/health | Model readiness |
+| POST /api/origin | Content Credentials and file metadata |
+| POST /api/stress | Image scoring and local check record |
+| POST /api/score | Short scoring response |
+| GET /api/cases and GET /api/cases/{id} | Read saved local check records |
 
-## API and stored data
+The hosted Space starts through backend/app.py and exposes the scoring function through a Gradio endpoint named /stress. The repository contains both the local API and hosted entry point.
 
-| Route | Purpose | Data sent |
-|---|---|---|
-| `GET /api/health` | Reports whether the image model is ready | None |
-| `POST /api/origin` | Reads provenance records and file metadata | Image as form field `file` |
-| `POST /api/stress` | Scores an image (local server) | Image as form field `file` |
-| `POST /api/score` | Scores an image with a shorter response (local server) | Image as form field `file` |
-| `GET /api/cases`, `GET /api/cases/{id}` | Lists or reads saved check records | None |
+## Run locally
 
-The hosted version replaces `/api/stress` and `/api/score` with a Gradio endpoint named `/stress`, which receives the image as a base64 data URL in `image_data`.
+From the repository root, install the backend dependencies and launch FastAPI:
 
-**Stored data:** the local server’s `/api/stress` route saves a record of each check (including filename, file fingerprint, size and score) in a SQLite database. The case routes have no sign-in. The hosted `/stress` handler does not write these records.
-
-## Running locally
-
-**These steps are inferred from the code and have not been tested.**
-
-The repository does not include the model files. Before starting, you need both the classifier (`best_model.joblib`) and the pretrained vision model’s weights in `backend/model/`, using the filenames set in `backend/main.py`.
-
-From the repository root:
-
-```bash
+~~~bash
 python -m venv .venv
-source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
 pip install -r backend/requirements.txt
 uvicorn backend.main:app --port 8000
-```
+~~~
 
-Then open http://127.0.0.1:8000. The backend serves the frontend, so no separate frontend command is needed.
+Open http://127.0.0.1:8000. For local scoring, place the classifier and vision-model weights in backend/model/ using the filenames expected by backend/main.py. Model weights and bundled example images are not included in this repository. The hosted entry point also uses Gradio and Hugging Face Spaces packages.
 
-The bundled dataset example and sample images are also absent from the repository, so those buttons may not work locally. The hosted entry point, `backend/app.py`, additionally needs Gradio and the Hugging Face `spaces` package.
+## Project structure
 
-## Limitations
+| Path | Purpose |
+|---|---|
+| frontend/ | Website, scripts, styles, assets and vendor libraries |
+| backend/main.py | Image preparation, scoring, origin checks and FastAPI routes |
+| backend/app.py | Hosted Space entry point |
+| docs/banner.svg | Project banner |
 
-- **Only the centre is scored.** The model sees a 224 × 224 central crop, so most of a large photo is never examined.
-- **Photos only.** Charts, posters and screenshots give unreliable results.
-- **Scores are not probabilities.** A low score does not show that an image is real.
-- **Unseen sources are harder.** Reported balanced accuracy falls to 75–76% on unseen image sets.
-- **Missing metadata proves nothing.** It is not evidence either way.
+## Scope
 
-## Not yet verified
-
-- The training-data mix and provenance.
-- Where the hosted app’s model files are stored.
-- Whether the hosted app matches the code in this repository.
+- The score is based on a 224 × 224 centre crop; the rest of a large image is not scored.
+- Charts, posters and screenshots are outside the intended photo use case.
+- Scores are not probabilities and cannot establish authorship or authenticity.
+- Reported balanced accuracy on the two unseen sets is 75% and 76%; performance varies by source.
+- The dataset checker diagnoses file-property shortcuts; it does not validate image content or dataset labels.
