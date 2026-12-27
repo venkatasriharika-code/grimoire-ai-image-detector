@@ -53,6 +53,14 @@ class LocalizerTests(unittest.TestCase):
         local.INFERENCE_SLOT.acquire()
         try: self.assertEqual(self.upload(Image.new('RGB',(32,32))).status_code,429)
         finally: local.INFERENCE_SLOT.release()
+    def test_copy_move_route(self):
+        with patch.object(local,'analyze_copy',return_value={'status':'similar_regions','inliers':8}) as analyze:
+            r=self.client.post('/api/copy-move',files={'file':('image.png',b'example','image/png')})
+            self.assertEqual(r.status_code,200); self.assertEqual(r.json()['inliers'],8)
+            analyze.assert_called_once_with(b'example')
+    def test_copy_move_size_limit(self):
+        r=self.client.post('/api/copy-move',files={'file':('large.png',b'x'*(local.MAX_BYTES+1),'image/png')})
+        self.assertEqual(r.status_code,413)
     def test_viewer(self):
         self.assertIn('Region overlay',self.client.get('/forensics').text)
 
