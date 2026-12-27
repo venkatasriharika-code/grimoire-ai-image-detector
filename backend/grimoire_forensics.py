@@ -16,7 +16,7 @@ MAX_BYTES=8*1024*1024
 MAX_PIXELS=20_000_000
 
 def checkpoint():
-    return Path(os.environ.get('GRIMOIRE_LOCALIZER_PATH',str(Path(__file__).parent/'model'/'grimoire_localizer.pt')))
+    return Path(os.environ.get('GRIMOIRE_LOCALIZER_PATH',str(Path(__file__).parent/'model'/'grimoire_localizer.npz.b64')))
 
 @lru_cache(maxsize=1)
 def get_localizer():
