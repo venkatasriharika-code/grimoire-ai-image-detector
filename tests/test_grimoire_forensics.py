@@ -39,11 +39,11 @@ class LocalizerTests(unittest.TestCase):
         self.assertEqual((out['width'],out['height']),(1200,600))
         self.assertEqual((out['preview_width'],out['preview_height']),(1024,512))
         heat=Image.open(io.BytesIO(base64.b64decode(out['heatmap_png'])))
-        self.assertEqual(heat.size,(1024,512)); self.assertIn(out['status'],('abstained','regions_flagged'))
+        self.assertEqual(heat.size,(1024,512)); self.assertIn(out['status'],('uncalibrated','abstained','regions_flagged'))
     def test_no_calibration_abstains(self):
         with patch.object(local,'calibration_path',return_value=Path(self.temp.name)/'missing.json'):
             self.assertEqual(local.decision_threshold(),1.0)
-            self.assertEqual(self.upload(Image.new('RGB',(64,64))).json()['status'],'abstained')
+            self.assertEqual(self.upload(Image.new('RGB',(64,64))).json()['status'],'uncalibrated')
     def test_mask_suppression(self):
         a=np.zeros((10,10),dtype=np.uint8); a[0,0]=255
         mask,fraction=local.region_mask(Image.fromarray(a),.8)
