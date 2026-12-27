@@ -63,3 +63,11 @@ async def localize_upload(file:UploadFile=File(...)):
 @router.get('/forensics',response_class=HTMLResponse)
 def forensics_view():
     return Path(__file__).with_name('forensics.html').read_text(encoding='utf-8')
+
+@router.get('/api/localizer-evaluation')
+def localizer_evaluation():
+    import json
+    path=Path(__file__).resolve().parents[1]/'docs'/'grimoire_eval.json'
+    if not path.is_file(): raise HTTPException(503,'Evaluation report is unavailable.')
+    report=json.loads(path.read_text(encoding='utf-8'))
+    return {k:report[k] for k in ('scope','portable_test','all_zero_baseline','history','notes','sources')}
