@@ -106,7 +106,16 @@ def train(epochs=6):
     return model,report,(test,pt,yt)
 
 def load_model(path,device='cpu'):
-    state=torch.load(path,map_location=device,weights_only=True); model=TinyUNet().to(device); model.load_state_dict(state['state_dict']); return model.eval(),state
+    from pathlib import Path
+    import base64, io
+    path=Path(path)
+    if path.suffix=='.b64':
+        raw=base64.b64decode(b''.join(path.read_bytes().split()),validate=True)
+        with np.load(io.BytesIO(raw),allow_pickle=False) as arrays:
+            state={'state_dict':{k:torch.from_numpy(arrays[k].copy()).float() for k in arrays.files},'size':96,'threshold':.5,'scope':'synthetic-splice research prototype'}
+    else:
+        state=torch.load(path,map_location=device,weights_only=True)
+    model=TinyUNet().to(device); model.load_state_dict(state['state_dict']); return model.eval(),state
 
 @torch.no_grad()
 def localize(image,model,size=96):
