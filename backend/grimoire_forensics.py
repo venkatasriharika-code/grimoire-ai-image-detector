@@ -81,7 +81,7 @@ def analyze(data):
         mask,fraction=region_mask(heat,threshold); overlay=render_overlay(image,heat,mask)
         return {'heatmap_png':png64(heat),'overlay_png':png64(overlay),'width':original_size[0],'height':original_size[1],
                 'preview_width':image.width,'preview_height':image.height,'threshold':threshold,'flagged_fraction':fraction,
-                'status':'regions_flagged' if mask.any() else 'abstained','scope':meta.get('scope','unknown'),
+                'status':'uncalibrated' if threshold>=1.0 else ('regions_flagged' if mask.any() else 'abstained'),'scope':meta.get('scope','unknown'),
                 'warning':'Experimental synthetic-splice signal. A highlight does not prove manipulation.'}
     finally:
         INFERENCE_SLOT.release()
@@ -105,4 +105,6 @@ def localizer_evaluation():
     path=Path(__file__).resolve().parents[1]/'docs'/'grimoire_eval.json'
     if not path.is_file(): raise HTTPException(503,'Evaluation report is unavailable.')
     report=json.loads(path.read_text(encoding='utf-8'))
-    return {k:report[k] for k in ('scope','portable_test','all_zero_baseline','history','notes','sources')}
+    result={k:report[k] for k in ('scope','portable_test','all_zero_baseline','history','notes','sources')}
+    if calibration_path().is_file(): result['calibration']=json.loads(calibration_path().read_text())
+    return result
