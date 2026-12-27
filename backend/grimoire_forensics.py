@@ -107,4 +107,34 @@ def localizer_evaluation():
     report=json.loads(path.read_text(encoding='utf-8'))
     result={k:report[k] for k in ('scope','portable_test','all_zero_baseline','history','notes','sources')}
     if calibration_path().is_file(): result['calibration']=json.loads(calibration_path().read_text())
+    audit=Path(__file__).resolve().parents[1]/'docs'/'coverage_audit.json'
+    if audit.is_file(): result['coverage_audit']=json.loads(audit.read_text())
     return result
+
+
+def analyze_copy(data):
+    if not INFERENCE_SLOT.acquire(blocking=False): raise HTTPException(429,'Localizer is busy. Try again shortly.')
+    try:
+        try:
+            if __package__:
+                from .grimoire_copy_move import copy_move_regions
+            else:
+                from grimoire_copy_move import copy_move_regions
+        except ImportError as exc:
+            raise HTTPException(503,'Copy-move research mode requires OpenCV.') from exc
+        image=decode_image(data); original_size=image.size
+        image.thumbnail((PREVIEW_SIDE,PREVIEW_SIDE),Image.Resampling.LANCZOS)
+        mask,count=copy_move_regions(image)
+        overlay=render_overlay(image,mask,np.ones((image.height,image.width),dtype=bool))
+        return {'mask_png':png64(mask),'overlay_png':png64(overlay),'width':original_size[0],'height':original_size[1],
+                'preview_width':image.width,'preview_height':image.height,'inliers':count,
+                'status':'similar_regions' if count else 'no_correspondence',
+                'warning':'Research-only copy-move matching. Both similar regions are marked. The method cannot identify which was edited and can flag natural repetition.'}
+    finally:
+        INFERENCE_SLOT.release()
+
+@router.post('/api/copy-move')
+async def copy_move_upload(file:UploadFile=File(...)):
+    data=await file.read(MAX_BYTES+1)
+    if len(data)>MAX_BYTES: raise HTTPException(413,'Maximum upload size is 8 MB.')
+    return await run_in_threadpool(analyze_copy,data)
