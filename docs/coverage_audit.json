@@ -1,0 +1,25 @@
+{
+  "dataset": "ThaneJoss/COVERAGE",
+  "revision": "3fb5349b49ed04aee88a89800111e39fd7723812",
+  "scope": "COVERAGE copy-move external research audit; no training or threshold selection on this set",
+  "samples": 200,
+  "diagnostic_at_0_5": {
+    "edited_mean_iou": 0.0646567828212042,
+    "edited_mean_dice": 0.10830181629031156,
+    "clean_pixel_fpr": 0.07223090277777777,
+    "clean_image_flag_rate": 0.96,
+    "edited_images": 100,
+    "clean_images": 100
+  },
+  "copy_move_sift_baseline": {
+    "edited_mean_iou": 0.18171478693626003,
+    "edited_mean_dice": 0.2771921191266735,
+    "clean_pixel_fpr": 0.04625434027777778,
+    "clean_image_flag_rate": 0.53,
+    "edited_images": 100,
+    "clean_images": 100
+  },
+  "sift_images_with_correspondences": 139,
+  "sift_note": "Both source and destination hulls are marked. This baseline cannot identify which region was pasted.",
+  "license_note": "Original COVERAGE terms restrict use to non-commercial research. No images are redistributed."
+}
