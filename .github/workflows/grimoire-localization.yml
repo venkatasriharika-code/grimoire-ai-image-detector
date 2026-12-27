@@ -16,7 +16,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install numpy pillow scikit-image fastapi python-multipart httpx
+          python -m pip install numpy pillow scikit-image pooch fastapi python-multipart httpx
       - name: API tests
         run: python -m unittest discover -s tests -p 'test_grimoire_forensics.py' -v
       - name: Frozen synthetic evaluation
