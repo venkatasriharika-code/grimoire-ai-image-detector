@@ -1,7 +1,7 @@
 name: Grimoire localization checks
 on:
   push:
-    paths: ['backend/**', 'tests/**', 'scripts/evaluate_localization.py', 'docs/grimoire_eval.json', '.github/workflows/grimoire-localization.yml']
+    paths: ['backend/**', 'tests/**', 'scripts/evaluate_localization.py', 'scripts/calibrate_localization.py', 'docs/grimoire_eval.json', '.github/workflows/grimoire-localization.yml']
   pull_request:
     paths: ['backend/**', 'tests/**', 'scripts/evaluate_localization.py', 'docs/grimoire_eval.json', '.github/workflows/grimoire-localization.yml']
 jobs:
@@ -21,9 +21,13 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_grimoire_forensics.py' -v
       - name: Frozen synthetic evaluation
         run: python scripts/evaluate_localization.py --output localization-results.json
+      - name: Calibrate on validation and audit fresh sources
+        run: python scripts/calibrate_localization.py --output calibration-results.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: localization-results
-          path: localization-results.json
+          path: |
+            localization-results.json
+            calibration-results.json
           if-no-files-found: warn
