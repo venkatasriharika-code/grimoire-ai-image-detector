@@ -1,5 +1,9 @@
 # Grimoire — AI Image Detector
 
+## Experimental region analysis
+
+The feature branch adds a trained Tiny U-Net heatmap viewer and a repeatable evaluation pipeline. On 72 synthetic splices and 24 clean examples from two held-out source photos, the packaged model reached 0.263 mean IoU and 0.323 Dice. Half of the clean images triggered the flag rule. Real-world manipulation performance remains unvalidated. See [setup and limitations](docs/region-forensics.md) and the [recorded report](docs/grimoire_eval.json).
+
 ![Grimoire, with a magnifying glass as the letter o. AI image detector and dataset checker](docs/banner.svg)
 
 **Check an image, inspect its file information, compare re-sent versions, and audit a dataset for file-property shortcuts.**
