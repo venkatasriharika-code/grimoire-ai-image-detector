@@ -1,0 +1,38 @@
+{
+  "threshold": 1,
+  "selection": "maximize validation edited IoU subject to clean image flag rate <= 0.10",
+  "validation_sources": [
+    "camera",
+    "page"
+  ],
+  "fresh_sources": [
+    "eagle",
+    "grass",
+    "cell"
+  ],
+  "validation": {
+    "edited_mean_iou": 0,
+    "edited_mean_dice": 0,
+    "clean_pixel_fpr": 0,
+    "clean_image_flag_rate": 0,
+    "edited_images": 60,
+    "clean_images": 20
+  },
+  "fresh_calibrated": {
+    "edited_mean_iou": 0,
+    "edited_mean_dice": 0,
+    "clean_pixel_fpr": 0,
+    "clean_image_flag_rate": 0,
+    "edited_images": 90,
+    "clean_images": 30
+  },
+  "fresh_at_0_5": {
+    "edited_mean_iou": 0.22829312804807284,
+    "edited_mean_dice": 0.296147900651968,
+    "clean_pixel_fpr": 0.06388888888888888,
+    "clean_image_flag_rate": 0.6666666666666666,
+    "edited_images": 90,
+    "clean_images": 30
+  },
+  "scope": "synthetic rectangular splices only; fresh source images, not real manipulation data"
+}
