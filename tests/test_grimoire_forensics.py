@@ -54,6 +54,6 @@ class LocalizerTests(unittest.TestCase):
         try: self.assertEqual(self.upload(Image.new('RGB',(32,32))).status_code,429)
         finally: local.INFERENCE_SLOT.release()
     def test_viewer(self):
-        self.assertIn('Thresholded overlay',self.client.get('/forensics').text)
+        self.assertIn('Region overlay',self.client.get('/forensics').text)
 
 if __name__=='__main__': unittest.main(verbosity=2)
