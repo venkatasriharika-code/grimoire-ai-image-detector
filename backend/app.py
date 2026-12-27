@@ -83,7 +83,7 @@ def stress(image_data: str) -> dict:
 # Reuse the existing origin, health, and case routes. The ZeroGPU-scheduled
 # /stress API above replaces the direct inference routes.
 for route in backend.app.routes:
-    if getattr(route, "path", "").startswith("/api/") and getattr(route, "path", "") not in {
+    if (getattr(route, "path", "").startswith("/api/") or getattr(route, "path", "") == "/forensics") and getattr(route, "path", "") not in {
         "/api/stress",
         "/api/score",
     }:
@@ -94,7 +94,7 @@ for route in backend.app.routes:
 async def serve_existing_site(request: Request, call_next):
     """Serve the current files without shadowing FastAPI or Gradio API paths."""
     path = request.url.path
-    if path.startswith(("/api/", "/gradio_api/", "/queue/", "/upload/", "/run/")):
+    if path == "/forensics" or path.startswith(("/api/", "/gradio_api/", "/queue/", "/upload/", "/run/")):
         return await call_next(request)
     relative = path.lstrip("/") or "index.html"
     target = (ROOT / "frontend" / relative).resolve()

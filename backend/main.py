@@ -295,4 +295,7 @@ async def score(file: UploadFile = File(...)):
             "elapsed_seconds": time.perf_counter() - started, "checks_completed": 1}
 
 # Mount the website last: Starlette otherwise lets this catch API paths first.
+from .grimoire_forensics import router as forensics_router
+app.include_router(forensics_router)
+
 app.mount("/", StaticFiles(directory=ROOT / "frontend", html=True), name="site")

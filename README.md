@@ -1,5 +1,9 @@
 # Grimoire — AI Image Detector
 
+## Experimental region analysis
+
+The feature branch includes a research viewer for a synthetic-trained Tiny U-Net and optional SIFT copy-move matching. Validation did not support a useful neural threshold, so automatic marking is disabled. On the external COVERAGE audit the SIFT baseline flagged 53% of clean images and cannot determine which matching region was pasted. Neither mode establishes authenticity. See [setup and limitations](docs/region-forensics.md) and the [external audit](docs/coverage_audit.json).
+
 ![Grimoire, with a magnifying glass as the letter o. AI image detector and dataset checker](docs/banner.svg)
 
 **Check an image, inspect its file information, compare re-sent versions, and audit a dataset for file-property shortcuts.**

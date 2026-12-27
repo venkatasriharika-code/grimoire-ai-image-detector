@@ -1,0 +1,33 @@
+name: Grimoire localization checks
+on:
+  push:
+    paths: ['backend/**', 'tests/**', 'scripts/evaluate_localization.py', 'scripts/calibrate_localization.py', 'docs/grimoire_eval.json', '.github/workflows/grimoire-localization.yml']
+  pull_request:
+    paths: ['backend/**', 'tests/**', 'scripts/evaluate_localization.py', 'docs/grimoire_eval.json', '.github/workflows/grimoire-localization.yml']
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy pillow scikit-image pooch fastapi python-multipart httpx
+      - name: API tests
+        run: python -m unittest discover -s tests -p 'test_grimoire_forensics.py' -v
+      - name: Frozen synthetic evaluation
+        run: python scripts/evaluate_localization.py --output localization-results.json
+      - name: Calibrate on validation and audit fresh sources
+        run: python scripts/calibrate_localization.py --output calibration-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: localization-results
+          path: |
+            localization-results.json
+            calibration-results.json
+          if-no-files-found: warn

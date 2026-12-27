@@ -1,0 +1,120 @@
+{
+  "scope": "synthetic splices, source-disjoint photos; not validated for real edits",
+  "threshold": 0.5,
+  "selection": "validation IoU minus clean pixel FPR",
+  "sources": [
+    [
+      "clock",
+      "immunohistochemistry",
+      "rocket",
+      "retina",
+      "coffee",
+      "chelsea",
+      "coins",
+      "moon"
+    ],
+    [
+      "camera",
+      "page"
+    ],
+    [
+      "hubble_deep_field",
+      "astronaut"
+    ]
+  ],
+  "test": {
+    "edited_mean_iou": 0.2628778014234999,
+    "edited_mean_dice": 0.32279151063214695,
+    "clean_pixel_fpr": 0.047046802662037035,
+    "clean_image_flag_rate": 0.5,
+    "edited_images": 72,
+    "clean_images": 24
+  },
+  "all_zero_baseline": {
+    "edited_mean_iou": 0.0,
+    "edited_mean_dice": 0.0,
+    "clean_pixel_fpr": 0.0,
+    "clean_image_flag_rate": 0.0,
+    "edited_images": 72,
+    "clean_images": 24
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.3735102772712708,
+      "edited_mean_iou": 0.0,
+      "edited_mean_dice": 0.0,
+      "clean_pixel_fpr": 0.0,
+      "clean_image_flag_rate": 0.0,
+      "edited_images": 60,
+      "clean_images": 20
+    },
+    {
+      "epoch": 2,
+      "loss": 1.2760937809944153,
+      "edited_mean_iou": 0.0,
+      "edited_mean_dice": 0.0,
+      "clean_pixel_fpr": 0.0,
+      "clean_image_flag_rate": 0.0,
+      "edited_images": 60,
+      "clean_images": 20
+    },
+    {
+      "epoch": 3,
+      "loss": 1.1583898425102235,
+      "edited_mean_iou": 0.010357240183443105,
+      "edited_mean_dice": 0.014877728707627554,
+      "clean_pixel_fpr": 0.00038519965277777776,
+      "clean_image_flag_rate": 0.0,
+      "edited_images": 60,
+      "clean_images": 20
+    },
+    {
+      "epoch": 4,
+      "loss": 1.067826408147812,
+      "edited_mean_iou": 0.1607450664389939,
+      "edited_mean_dice": 0.20806170732099186,
+      "clean_pixel_fpr": 0.04363064236111111,
+      "clean_image_flag_rate": 0.5,
+      "edited_images": 60,
+      "clean_images": 20
+    },
+    {
+      "epoch": 5,
+      "loss": 0.9977281391620636,
+      "edited_mean_iou": 0.1755289306474337,
+      "edited_mean_dice": 0.2299641694755466,
+      "clean_pixel_fpr": 0.058837890625,
+      "clean_image_flag_rate": 0.7,
+      "edited_images": 60,
+      "clean_images": 20
+    },
+    {
+      "epoch": 6,
+      "loss": 0.9492893159389496,
+      "edited_mean_iou": 0.17006019126534205,
+      "edited_mean_dice": 0.22418653382347395,
+      "clean_pixel_fpr": 0.041796875,
+      "clean_image_flag_rate": 0.65,
+      "edited_images": 60,
+      "clean_images": 20
+    }
+  ],
+  "seconds": 150.5,
+  "portable_test": {
+    "edited_mean_iou": 0.2629320145278917,
+    "edited_mean_dice": 0.32286082644923453,
+    "clean_pixel_fpr": 0.047060366030092594,
+    "clean_image_flag_rate": 0.5,
+    "edited_images": 72,
+    "clean_images": 24
+  },
+  "notes": [
+    "Synthetic rectangular splices only",
+    "Source-disjoint splits contain few distinct images",
+    "Clean image flag means more than 1% of pixels exceed threshold 0.5",
+    "No validation on real manipulation datasets",
+    "Portable weights use float16 storage with float32 inference"
+  ],
+  "upstream_revision": "ac2fb5c0d99f28d1e67bdf35069c4b91280fdeb1"
+}
